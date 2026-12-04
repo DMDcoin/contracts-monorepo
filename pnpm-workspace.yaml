@@ -3,6 +3,28 @@ packages:
   - dao
   - views
 
+catalog:
+  "@nomicfoundation/hardhat-foundry": ^3.0.4
+  "@nomicfoundation/hardhat-ledger": ^3.0.10
+  "@nomicfoundation/hardhat-network-helpers": ^3.0.11
+  "@nomicfoundation/hardhat-node-test-runner": ^3.0.17
+  "@nomicfoundation/hardhat-toolbox-viem": ^5.0.7
+  "@nomicfoundation/hardhat-verify": ^3.1.2
+  "@nomicfoundation/hardhat-viem": ^3.0.9
+  "@nomicfoundation/hardhat-viem-assertions": ^3.1.2
+  "@openzeppelin/contracts": 5.0.2
+  "@openzeppelin/contracts-upgradeable": 5.0.2
+  "@solidstate/hardhat-contract-sizer": ^3.0.3
+  "@types/fs-extra": ^11.0.4
+  "@types/mocha": ^10.0.10
+  "@types/node": ^26.1.1
+  hardhat: ^3.16.0
+  solc: 0.8.25
+  solhint: ^6.2.4
+  ts-node: ^10.9.2
+  typescript: ^7.0.2
+  viem: ^2.55.2
+
 allowBuilds:
   esbuild: true
   keccak: true

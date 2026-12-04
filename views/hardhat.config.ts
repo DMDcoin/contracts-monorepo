@@ -1,10 +1,7 @@
 import { defineConfig } from "hardhat/config";
 
 import hardhatEthers from "@nomicfoundation/hardhat-ethers";
-import hardhatLedger from "@nomicfoundation/hardhat-ledger";
-import hardhatVerify from "@nomicfoundation/hardhat-verify";
 import hardhatUpgrades from "@openzeppelin/hardhat-upgrades";
-import hardhatContractSizer from "@solidstate/hardhat-contract-sizer";
 
 import { createBaseConfig } from "../hardhat.base.js";
 
@@ -14,13 +11,7 @@ const base = createBaseConfig({
 
 export default defineConfig({
     ...base,
-    plugins: [
-        hardhatEthers,
-        hardhatLedger,
-        hardhatVerify,
-        hardhatUpgrades,
-        hardhatContractSizer,
-    ],
+    plugins: [hardhatEthers, hardhatUpgrades, ...base.plugins],
     paths: {
         ...base.paths,
         tests: {
@@ -36,8 +27,7 @@ export default defineConfig({
         skipFiles: ["interfaces"],
     },
     contractSizer: {
-        alphaSort: true,
-        runOnCompile: true,
+        ...base.contractSizer,
         only: [/DMDAggregator/i],
     },
 });

@@ -2,6 +2,11 @@ import { english, generateMnemonic } from "viem/accounts";
 import { parseEther } from "viem";
 import type { HardhatUserConfig } from "hardhat/config";
 import { configVariable } from "hardhat/config";
+import hardhatLedger from "@nomicfoundation/hardhat-ledger";
+import hardhatVerify from "@nomicfoundation/hardhat-verify";
+import hardhatContractSizer from "@solidstate/hardhat-contract-sizer";
+import hardhatToolboxViem from "@nomicfoundation/hardhat-toolbox-viem";
+import hardhatFoundry from "@nomicfoundation/hardhat-foundry";
 
 type NetworksConfig = NonNullable<HardhatUserConfig["networks"]>;
 
@@ -21,10 +26,7 @@ const testMnemonic = generateMnemonic(english);
 export function createBaseConfig({
     viaIR = false,
     extraNetworks = {},
-}: BaseConfigOptions = {}): Pick<
-    HardhatUserConfig,
-    "solidity" | "networks" | "paths"
-> {
+}: BaseConfigOptions = {}) {
     // Besides "default" compilation profile, hardhat 3 generates its own
     // "production" profile, which differes from one specified below.
     // So this config needs to be explicitly used for both.
@@ -44,6 +46,13 @@ export function createBaseConfig({
     };
 
     return {
+        plugins: [
+            hardhatLedger,
+            hardhatVerify,
+            hardhatContractSizer,
+            hardhatToolboxViem,
+            hardhatFoundry,
+        ],
         solidity: {
             npmFilesToBuild: [
                 "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
@@ -78,14 +87,7 @@ export function createBaseConfig({
             testnet: {
                 type: "http",
                 chainType: "l1",
-                url: "http://62.171.133.46:20100",
-                accounts: {
-                    mnemonic: mnemonic,
-                    path: "m/44'/60'/0'/0",
-                    initialIndex: 0,
-                    count: 20,
-                    passphrase: "",
-                },
+                url: "https://rpc.bitdiamonds.dev",
                 gasPrice: 1_000_000_000,
             },
             ...extraNetworks,
@@ -93,5 +95,36 @@ export function createBaseConfig({
         paths: {
             sources: "./contracts",
         },
-    };
+        contractSizer: {
+            alphaSort: true,
+            runOnCompile: true,
+        },
+        chainDescriptors: {
+            17771: {
+                name: "DMD Diamond",
+                blockExplorers: {
+                    blockscout: {
+                        name: "DMD Diamond Blockchain explorer",
+                        url: "https://explorer.bit.diamonds/",
+                        apiUrl: "https://explorer.bit.diamonds/api",
+                    },
+                },
+            },
+            27772: {
+                name: "DMD Diamond Testnet",
+                blockExplorers: {
+                    blockscout: {
+                        name: "DMD Diamond Testnet Blockchain explorer",
+                        url: "https://explorer.bitdiamonds.dev/",
+                        apiUrl: "https://explorer.bitdiamonds.dev/api",
+                    },
+                },
+            },
+        },
+        verify: {
+            blockscout: { enabled: true },
+            etherscan: { enabled: false },
+            sourcify: { enabled: false },
+        },
+    } satisfies HardhatUserConfig;
 }

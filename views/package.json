@@ -27,24 +27,24 @@
     },
     "homepage": "https://github.com/DMDcoin/contracts-monorepo/blob/master/docs/views/README.md",
     "dependencies": {
-        "@openzeppelin/contracts": "5.0.2",
-        "@openzeppelin/contracts-upgradeable": "5.0.2",
+        "@openzeppelin/contracts": "catalog:",
+        "@openzeppelin/contracts-upgradeable": "catalog:",
         "diamond-contracts-core": "workspace:*",
         "diamond-contracts-dao": "workspace:*"
     },
     "devDependencies": {
         "@nomicfoundation/hardhat-ethers": "^4.0.0",
-        "@nomicfoundation/hardhat-ledger": "^3.0.10",
-        "@nomicfoundation/hardhat-verify": "^3.0.10",
+        "@nomicfoundation/hardhat-ledger": "catalog:",
+        "@nomicfoundation/hardhat-verify": "catalog:",
         "@openzeppelin/foundry-upgrades": "0.4.1",
         "@openzeppelin/hardhat-upgrades": "4.1.0",
-        "@solidstate/hardhat-contract-sizer": "^3.0.3",
-        "@types/node": "^26.1.1",
+        "@solidstate/hardhat-contract-sizer": "catalog:",
+        "@types/node": "catalog:",
         "ethers": "^6.14.0",
         "forge-std": "link:../lib/forge-std",
-        "hardhat": "^3.9.1",
-        "solc": "0.8.25",
-        "solhint": "^6.2.4",
-        "typescript": "^7.0.2"
+        "hardhat": "catalog:",
+        "solc": "catalog:",
+        "solhint": "catalog:",
+        "typescript": "catalog:"
     }
 }

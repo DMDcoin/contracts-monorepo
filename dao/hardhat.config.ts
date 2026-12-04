@@ -1,10 +1,5 @@
 import { defineConfig } from "hardhat/config";
 
-import hardhatToolboxViem from "@nomicfoundation/hardhat-toolbox-viem";
-import hardhatLedger from "@nomicfoundation/hardhat-ledger";
-import hardhatFoundry from "@nomicfoundation/hardhat-foundry";
-import hardhatContractSizer from "@solidstate/hardhat-contract-sizer";
-
 import { daoTasks } from "./tasks/index.js";
 
 import { createBaseConfig } from "../hardhat.base.js";
@@ -14,12 +9,6 @@ const base = createBaseConfig();
 
 export default defineConfig({
     ...base,
-    plugins: [
-        hardhatToolboxViem,
-        hardhatLedger,
-        hardhatFoundry,
-        hardhatContractSizer,
-    ],
     tasks: [...daoTasks, ...getUpgradeCalldata],
     paths: {
         ...base.paths,
@@ -31,8 +20,7 @@ export default defineConfig({
         skipFiles: ["interfaces", "mocks"],
     },
     contractSizer: {
-        alphaSort: true,
-        runOnCompile: true,
+        ...base.contractSizer,
         only: [/DiamondDao/i],
         except: [/Mock/i],
     },
