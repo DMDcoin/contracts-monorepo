@@ -1,9 +1,4 @@
 import { configVariable, defineConfig } from "hardhat/config";
-import hardhatToolboxViem from "@nomicfoundation/hardhat-toolbox-viem";
-import hardhatLedger from "@nomicfoundation/hardhat-ledger";
-import hardhatFoundry from "@nomicfoundation/hardhat-foundry";
-import hardhatVerify from "@nomicfoundation/hardhat-verify";
-import hardhatContractSizer from "@solidstate/hardhat-contract-sizer";
 
 import { createBaseConfig } from "../hardhat.base.js";
 import { getUpgradeCalldata } from "../scripts/tasks/index.js";
@@ -51,13 +46,6 @@ const base = createBaseConfig({
 
 export default defineConfig({
     ...base,
-    plugins: [
-        hardhatToolboxViem,
-        hardhatLedger,
-        hardhatFoundry,
-        hardhatContractSizer,
-        hardhatVerify,
-    ],
     tasks: getUpgradeCalldata,
     paths: {
         ...base.paths,
@@ -74,8 +62,7 @@ export default defineConfig({
         skipFiles: ["interfaces", "mocks"],
     },
     contractSizer: {
-        alphaSort: true,
-        runOnCompile: true,
+        ...base.contractSizer,
         only: [
             /Hbbft/i,
             /KeyGenHistory/i,
@@ -84,22 +71,5 @@ export default defineConfig({
         except: [
             /Mock/i,
         ],
-    },
-    chainDescriptors: {
-        17771: {
-            name: "DMD Diamond",
-            blockExplorers: {
-                blockscout: {
-                    name: "DMD Diamond Blockchain explorer",
-                    url: "https://explorer.bit.diamonds/",
-                    apiUrl: "https://explorer.bit.diamonds/api",
-                },
-            },
-        },
-    },
-    verify: {
-        blockscout: { enabled: true },
-        etherscan: { enabled: false },
-        sourcify: { enabled: false },
     },
 });

@@ -33,10 +33,15 @@
         }
     },
     "devDependencies": {
-        "@types/node": "^26.1.1",
-        "hardhat": "^3.16.0",
-        "typescript": "^7.0.2",
-        "viem": "^2.55.2",
+        "@nomicfoundation/hardhat-foundry": "catalog:",
+        "@nomicfoundation/hardhat-ledger": "catalog:",
+        "@nomicfoundation/hardhat-toolbox-viem": "catalog:",
+        "@nomicfoundation/hardhat-verify": "catalog:",
+        "@solidstate/hardhat-contract-sizer": "catalog:",
+        "@types/node": "catalog:",
+        "hardhat": "catalog:",
+        "typescript": "catalog:",
+        "viem": "catalog:",
         "yaml": "^2.9.1"
     }
 }
